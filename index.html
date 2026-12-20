@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -273,7 +272,7 @@
                         <input type="date" data-bind="issueDate" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-500 focus:border-slate-500 outline-none num-tabular">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-medium text-slate-600 mb-1">お支払期限</label>
+                        <label class="block text-[11px] font-medium text-slate-600 mb-1">領収日</label>
                         <input type="date" data-bind="dueDate" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-500 focus:border-slate-500 outline-none num-tabular">
                     </div>
                 </div>
@@ -487,11 +486,11 @@
                         <!-- 1. 最上部ヘッダー：タイトル & 番号・日付 -->
                         <div class="flex justify-between items-end border-b-[2.5px] border-theme-primary pb-3 mb-7">
                             <div>
-                                <h2 id="prev-title" class="text-[28px] font-bold tracking-[0.28em] text-theme-dark leading-none">御請求書</h2>
+                                <h2 id="prev-title" class="text-[28px] font-bold tracking-[0.28em] text-theme-dark leading-none">領収書</h2>
                             </div>
                             <div class="text-right text-[11px] text-slate-600 space-y-1 leading-tight">
                                 <div class="flex justify-end items-center gap-3">
-                                    <span class="text-slate-400">請求書番号</span>
+                                    <span class="text-slate-400">領収書番号</span>
                                     <span id="prev-invoice-number" class="font-semibold text-slate-800 num-tabular min-w-[110px] text-right"></span>
                                 </div>
                                 <div class="flex justify-end items-center gap-3">
@@ -499,7 +498,7 @@
                                     <span id="prev-issue-date" class="font-medium text-slate-800 num-tabular min-w-[110px] text-right"></span>
                                 </div>
                                 <div id="prev-due-date-row" class="flex justify-end items-center gap-3">
-                                    <span class="text-slate-400">お支払期限</span>
+                                    <span class="text-slate-400">お支払い日</span>
                                     <span id="prev-due-date" class="font-bold text-theme-primary num-tabular min-w-[110px] text-right"></span>
                                 </div>
                             </div>
@@ -521,7 +520,7 @@
                                 </div>
                                 <p id="prev-client-department" class="text-[11.5px] text-slate-700 font-medium mb-4"></p>
 
-                                <p class="text-[11.5px] text-slate-600 mb-3">下記の通り御請求申し上げます。</p>
+                                <p class="text-[11.5px] text-slate-600 mb-3">下記の通り領収いたしました。</p>
 
                                 <!-- 件名 -->
                                 <div id="prev-subject-row" class="border-b border-slate-300 pb-1.5 mb-4 flex items-baseline gap-2 text-[11.5px]">
@@ -531,7 +530,7 @@
 
                                 <!-- ご請求金額（税込）ハイライトボックス -->
                                 <div class="bg-theme-light border-l-4 border-theme-primary px-4 py-2.5 flex justify-between items-baseline">
-                                    <span id="prev-grand-label" class="text-[12px] font-bold text-theme-dark tracking-wide">ご請求金額（税込）</span>
+                                    <span id="prev-grand-label" class="text-[12px] font-bold text-theme-dark tracking-wide">合計金額（税込）</span>
                                     <div class="text-right">
                                         <span id="prev-hero-total" class="text-[24px] font-bold text-theme-dark num-tabular tracking-tight leading-none">¥0</span>
                                         <span class="text-[10.5px] text-slate-600 ml-1">－</span>
@@ -585,7 +584,7 @@
                             <div class="w-[56%] space-y-2.5">
                                 <div class="border border-slate-300 rounded-sm overflow-hidden text-[11px]">
                                     <div class="bg-slate-100 px-3 py-1.5 border-b border-slate-300 font-bold text-slate-700 flex justify-between items-center">
-                                        <span class="tracking-wide">お支払先・お支払方法</span>
+                                        <span class="tracking-wide">お支払方法</span>
                                         <span id="prev-payment-method" class="text-[10.5px] font-semibold text-theme-primary"></span>
                                     </div>
                                     <div id="prev-bank-details" class="px-3 py-2 text-slate-700 leading-relaxed min-h-[54px]">
