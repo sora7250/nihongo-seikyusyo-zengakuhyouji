@@ -177,7 +177,7 @@
             </div>
             <div>
                 <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight tracking-tight">スマート領収書メーカー</h1>
-                <p class="text-[11px] text-slate-500 hidden sm:block">総額表示（税込）対応・A4縦1枚最適化</p>
+                <p class="text-[11px] text-slate-500 hidden sm:block">総額表示（税込）・内税表示対応・A4縦1枚最適化</p>
             </div>
         </div>
 
@@ -394,21 +394,43 @@
                 </div>
             </section>
 
-            <!-- 5. 源泉徴収税の設定 -->
-            <section class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
-                <div class="flex items-center justify-between">
+            <!-- 5. 内税表示・源泉徴収税の設定 -->
+            <section class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                     <div class="flex items-center gap-2 text-slate-800 font-bold text-xs tracking-wide uppercase">
-                        <i data-lucide="calculator" class="w-4 h-4 text-slate-500"></i>
-                        <span>源泉徴収税の計算</span>
+                        <i data-lucide="percent" class="w-4 h-4 text-slate-500"></i>
+                        <span>内税表示（うち消費税等）</span>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" data-bind="withholdingTax.enabled" class="sr-only peer">
+                        <input type="checkbox" data-bind="includedTax.enabled" class="sr-only peer">
                         <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-slate-800"></div>
                     </label>
                 </div>
-                <p class="text-[11px] text-slate-500 leading-relaxed">
-                    オンにすると小計に対して10.21%（100万円超の部分は20.42%）を自動控除し、領収金額を算出します。
-                </p>
+                <div id="included-tax-options" class="flex items-center justify-between gap-3">
+                    <p class="text-[11px] text-slate-500 leading-relaxed flex-1">
+                        税込合計金額は変更せず、含まれている消費税額をECサイトのように自動表示します。
+                    </p>
+                    <select data-bind="includedTax.rate" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-500 outline-none bg-white shrink-0 font-medium">
+                        <option value="10">10%（標準）</option>
+                        <option value="8">8%（軽減）</option>
+                    </select>
+                </div>
+
+                <div class="pt-2 border-t border-slate-100 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-slate-800 font-bold text-xs tracking-wide uppercase">
+                            <i data-lucide="calculator" class="w-4 h-4 text-slate-500"></i>
+                            <span>源泉徴収税の計算</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" data-bind="withholdingTax.enabled" class="sr-only peer">
+                            <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-slate-800"></div>
+                        </label>
+                    </div>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        オンにすると小計に対して10.21%（100万円超の部分は20.42%）を自動控除し、領収金額を算出します。
+                    </p>
+                </div>
             </section>
 
             <!-- 6. 支払い方法・振込先・備考 -->
@@ -529,12 +551,15 @@
                                 </div>
 
                                 <!-- 合計金額（税込）ハイライトボックス -->
-                                <div class="bg-theme-light border-l-4 border-theme-primary px-4 py-2.5 flex justify-between items-baseline">
-                                    <span id="prev-grand-label" class="text-[12px] font-bold text-theme-dark tracking-wide">領収金額（税込）</span>
-                                    <div class="text-right">
-                                        <span id="prev-hero-total" class="text-[24px] font-bold text-theme-dark num-tabular tracking-tight leading-none">¥0</span>
-                                        <span class="text-[10.5px] text-slate-600 ml-1">－</span>
+                                <div class="bg-theme-light border-l-4 border-theme-primary px-4 py-2.5">
+                                    <div class="flex justify-between items-baseline">
+                                        <span id="prev-grand-label" class="text-[12px] font-bold text-theme-dark tracking-wide">領収金額（税込）</span>
+                                        <div class="text-right">
+                                            <span id="prev-hero-total" class="text-[24px] font-bold text-theme-dark num-tabular tracking-tight leading-none">¥0</span>
+                                            <span class="text-[10.5px] text-slate-600 ml-1">－</span>
+                                        </div>
                                     </div>
+                                    <p id="prev-hero-included-tax" class="text-right text-[10px] text-slate-600 num-tabular mt-1"></p>
                                 </div>
                             </div>
 
@@ -608,6 +633,10 @@
                                     <tr>
                                         <td id="prev-summary-total-label" class="py-2.5 px-3 bg-theme-light border border-slate-300 text-theme-dark font-bold">領収金額（税込）</td>
                                         <td id="prev-total-amount" class="py-2.5 px-3 bg-theme-light border border-slate-300 text-right num-tabular font-bold text-theme-dark text-[13px]">¥0</td>
+                                    </tr>
+                                    <tr id="prev-included-tax-row">
+                                        <td id="prev-included-tax-label" class="py-1.5 px-3 bg-white border border-slate-300 text-slate-500 text-[10.5px]">うち消費税等 (10%)</td>
+                                        <td id="prev-included-tax-amount" class="py-1.5 px-3 bg-white border border-slate-300 text-right num-tabular text-slate-600 text-[10.5px]">¥0</td>
                                     </tr>
                                 </table>
                             </div>
@@ -694,6 +723,10 @@
                 { id: 3, name: 'サーバー保守・更新サポート（月額）', qty: 1, unit: 'ヶ月', price: 16500 },
                 { id: 4, name: '素材ライセンス費用', qty: 3, unit: '点', price: 3300 }
             ],
+            includedTax: {
+                enabled: true,
+                rate: '10'
+            },
             withholdingTax: {
                 enabled: false
             },
@@ -772,6 +805,9 @@
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     receiptData = Object.assign(JSON.parse(JSON.stringify(defaultData)), parsed);
+                    if (!receiptData.includedTax) {
+                        receiptData.includedTax = JSON.parse(JSON.stringify(defaultData.includedTax));
+                    }
                 }
             } catch (e) {
                 console.warn('Failed to load from localStorage:', e);
@@ -836,6 +872,10 @@
             const bankEditor = document.getElementById('bank-info-editor');
             if (bankEditor) {
                 bankEditor.style.display = receiptData.paymentMethod === '銀行振込' ? 'block' : 'none';
+            }
+            const includedTaxOptions = document.getElementById('included-tax-options');
+            if (includedTaxOptions) {
+                includedTaxOptions.style.display = receiptData.includedTax.enabled ? 'flex' : 'none';
             }
         }
 
@@ -1046,7 +1086,7 @@
                 tbody.appendChild(tr);
             });
 
-            // 美しいA4バランスを保つための空行調整（最低8行・最大12行までは余白を自然に確保）
+            // 美しいA4バランスを保つための空行調整
             const minRows = 9;
             const emptyRowsNeeded = Math.max(0, minRows - receiptData.items.length);
             for (let i = 0; i < emptyRowsNeeded; i++) {
@@ -1073,6 +1113,10 @@
             }
             const finalAmount = subtotal - withholding;
 
+            // 内消費税額（逆算・切り捨て）
+            const taxRate = parseInt(receiptData.includedTax?.rate || '10', 10);
+            const includedTaxAmount = subtotal > 0 ? Math.floor(subtotal * taxRate / (100 + taxRate)) : 0;
+
             // サマリー金額反映
             document.getElementById('prev-subtotal').textContent = formatYen(subtotal);
             document.getElementById('prev-total-amount').textContent = formatYen(finalAmount);
@@ -1091,6 +1135,23 @@
                 whRow.classList.add('hidden');
                 grandLabel.textContent = '領収金額（税込）';
                 summaryTotalLabel.textContent = '領収金額（税込）';
+            }
+
+            // 内税表示反映（ECサイト風）
+            const heroIncTax = document.getElementById('prev-hero-included-tax');
+            const incTaxRow = document.getElementById('prev-included-tax-row');
+            const incTaxLabel = document.getElementById('prev-included-tax-label');
+            const incTaxAmount = document.getElementById('prev-included-tax-amount');
+
+            if (receiptData.includedTax?.enabled) {
+                heroIncTax.textContent = `（うち消費税等 ${taxRate}%：${formatYen(includedTaxAmount)}）`;
+                heroIncTax.style.display = 'block';
+                incTaxRow.classList.remove('hidden');
+                incTaxLabel.textContent = `うち消費税等 (${taxRate}%)`;
+                incTaxAmount.textContent = formatYen(includedTaxAmount);
+            } else {
+                heroIncTax.style.display = 'none';
+                incTaxRow.classList.add('hidden');
             }
 
             // 7. 支払方法・振込先
@@ -1208,6 +1269,9 @@
                 try {
                     const parsed = JSON.parse(e.target.result);
                     receiptData = Object.assign(JSON.parse(JSON.stringify(defaultData)), parsed);
+                    if (!receiptData.includedTax) {
+                        receiptData.includedTax = JSON.parse(JSON.stringify(defaultData.includedTax));
+                    }
                     setTheme(receiptData.theme || 'navy');
                     syncInputsFromData();
                     renderItemsEditor();
